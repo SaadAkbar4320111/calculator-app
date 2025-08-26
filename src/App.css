@@ -1,0 +1,191 @@
+/* Center everything */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #033838 0%, #0a5c5c 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+div {
+  text-align: center;
+}
+
+/* Inputs */
+input {
+  margin: 8px;
+  padding: 12px;
+  font-size: 16px;
+  width: 120px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  text-align: center;
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: #f9f9f9;
+}
+
+input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0px 0px 12px rgba(74, 144, 226, 0.6);
+  background: #eef6ff;
+  transform: scale(1.05);
+}
+
+/* Calculator layout */
+.firstRow,
+.secondRow,
+.thirdRow,
+.fourthRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: auto 300px; /* first part = rows, second part = operators */
+  gap: 10px; /* space between rows and operator column */
+  justify-content: center;
+}
+
+.firstRow,
+.secondRow,
+.thirdRow,
+.fourthRow {
+  display: flex;
+  justify-content: center; /* center buttons horizontally */
+  gap: 10px; /* space between buttons */
+}
+
+.Operators {
+  grid-row: 1 / span 4; /* span all 4 rows */
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  justify-content: space-between; /* evenly distribute */
+  gap: 10px;
+  width: 100px;
+  
+}
+
+.clearAll {
+  margin-top: 15px;
+}
+
+/* Buttons */
+button {
+  padding: 14px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(to bottom, #1a5ec4, #1a70d3);
+  color: white;
+  transition: all 0.3s ease;
+  min-width: 60px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Ripple effect */
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Hover effect */
+button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(to bottom, #042557, #10325f);
+}
+
+button:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Special buttons */
+.Operators button {
+  background: linear-gradient(to bottom, #745120, #704f1e);
+  box-shadow: 0 4px 6px rgba(255, 152, 0, 0.2);
+}
+
+.Operators button:hover {
+  background: linear-gradient(to bottom, #130c02, #0f0a03);
+  box-shadow: 0 10px 20px rgba(255, 152, 0, 0.3);
+}
+
+.fourthRow button:nth-child(1) { /* Equal button */
+  background: linear-gradient(to bottom, #ee1313, #f11515);
+  box-shadow: 0 4px 6px rgba(40, 167, 69, 0.2);
+}
+
+.fourthRow button:nth-child(1):hover {
+  background: linear-gradient(to bottom, #201b1b, #e71b36);
+  box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+}
+
+.fourthRow button:nth-child(3) { /* Delete button */
+  background: linear-gradient(to bottom, #0fb61d, #2b7537);
+  box-shadow: 0 4px 6px rgba(230, 126, 34, 0.2);
+}
+
+.fourthRow button:nth-child(3):hover {
+  background: linear-gradient(to bottom, #5aff62, #12f34a);
+  box-shadow: 0 10px 20px rgba(230, 126, 34, 0.3);
+}
+
+/* Clear All = largest button */
+.clearAll button {
+  width: 90%;
+  padding: 16px;
+  background: linear-gradient(to bottom, #ff6b6b, #e74c3c);
+  font-size: 20px;
+  box-shadow: 0 6px 10px rgba(231, 76, 60, 0.3);
+}
+
+.clearAll button:hover {
+  background: linear-gradient(to bottom, #3d0808, #3f0e0e);
+  box-shadow: 0 12px 25px rgba(231, 76, 60, 0.4);
+}
+
+/* Result text */
+h2 {
+  margin-top: 20px;
+  color: #111010;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 24px;
+}
+
+/* Calculator outer box */
+.calculator {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  display: inline-block;
+  transition: transform 0.5s ease;
+}
+
+.calculator:hover {
+  transform: translateY(-5px);
+}
